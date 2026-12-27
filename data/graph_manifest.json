@@ -1,0 +1,556 @@
+{
+  "seed": 26,
+  "source": "synthetic",
+  "timeline": {
+    "start": "2026-11-01T00:00:00Z",
+    "horizon_days": 30.0,
+    "split_day": 15.0,
+    "split_time": "2026-11-16T00:00:00Z",
+    "note": "train edges ts < split_time; test edges ts >= split_time"
+  },
+  "nodes": {
+    "total": 4000,
+    "early_targets": 2500,
+    "late_targets": 1460,
+    "exchange_context": 40,
+    "roles": {
+      "regular": 3638,
+      "ring": 272,
+      "merchant": 50,
+      "exchange": 40
+    },
+    "cohorts": {
+      "early": 2500,
+      "late": 1460,
+      "exchange": 40
+    }
+  },
+  "edges": {
+    "total": 27723,
+    "ring_edges": 1398,
+    "background_edges": 26325,
+    "pre_split": 15956,
+    "post_split": 11767
+  },
+  "rings": [
+    {
+      "ring_id": "R01",
+      "kind": "early_only",
+      "size": 8,
+      "early_members": 8,
+      "late_members": 0,
+      "use_round_amounts": true,
+      "share_devices": true,
+      "devices": [
+        "DRR01_0",
+        "DRR01_1"
+      ]
+    },
+    {
+      "ring_id": "R02",
+      "kind": "early_only",
+      "size": 10,
+      "early_members": 10,
+      "late_members": 0,
+      "use_round_amounts": false,
+      "share_devices": false,
+      "devices": []
+    },
+    {
+      "ring_id": "R03",
+      "kind": "early_only",
+      "size": 12,
+      "early_members": 12,
+      "late_members": 0,
+      "use_round_amounts": true,
+      "share_devices": false,
+      "devices": []
+    },
+    {
+      "ring_id": "R04",
+      "kind": "early_only",
+      "size": 15,
+      "early_members": 15,
+      "late_members": 0,
+      "use_round_amounts": false,
+      "share_devices": true,
+      "devices": [
+        "DRR04_0",
+        "DRR04_1",
+        "DRR04_2",
+        "DRR04_3"
+      ]
+    },
+    {
+      "ring_id": "R05",
+      "kind": "early_only",
+      "size": 18,
+      "early_members": 18,
+      "late_members": 0,
+      "use_round_amounts": true,
+      "share_devices": false,
+      "devices": []
+    },
+    {
+      "ring_id": "R06",
+      "kind": "early_only",
+      "size": 25,
+      "early_members": 25,
+      "late_members": 0,
+      "use_round_amounts": false,
+      "share_devices": false,
+      "devices": []
+    },
+    {
+      "ring_id": "R07",
+      "kind": "early_only",
+      "size": 32,
+      "early_members": 32,
+      "late_members": 0,
+      "use_round_amounts": true,
+      "share_devices": false,
+      "devices": []
+    },
+    {
+      "ring_id": "R08",
+      "kind": "bridging",
+      "size": 14,
+      "early_members": 7,
+      "late_members": 7,
+      "use_round_amounts": false,
+      "share_devices": false,
+      "devices": []
+    },
+    {
+      "ring_id": "R09",
+      "kind": "bridging",
+      "size": 18,
+      "early_members": 9,
+      "late_members": 9,
+      "use_round_amounts": false,
+      "share_devices": true,
+      "devices": [
+        "DRR09_0",
+        "DRR09_1",
+        "DRR09_2",
+        "DRR09_3"
+      ]
+    },
+    {
+      "ring_id": "R10",
+      "kind": "bridging",
+      "size": 22,
+      "early_members": 11,
+      "late_members": 11,
+      "use_round_amounts": true,
+      "share_devices": true,
+      "devices": [
+        "DRR10_0",
+        "DRR10_1",
+        "DRR10_2",
+        "DRR10_3"
+      ]
+    },
+    {
+      "ring_id": "R11",
+      "kind": "bridging",
+      "size": 26,
+      "early_members": 13,
+      "late_members": 13,
+      "use_round_amounts": false,
+      "share_devices": false,
+      "devices": []
+    },
+    {
+      "ring_id": "R12",
+      "kind": "late_only",
+      "size": 6,
+      "early_members": 0,
+      "late_members": 6,
+      "use_round_amounts": false,
+      "share_devices": true,
+      "devices": [
+        "DRR12_0",
+        "DRR12_1"
+      ]
+    },
+    {
+      "ring_id": "R13",
+      "kind": "late_only",
+      "size": 8,
+      "early_members": 0,
+      "late_members": 8,
+      "use_round_amounts": false,
+      "share_devices": false,
+      "devices": []
+    },
+    {
+      "ring_id": "R14",
+      "kind": "late_only",
+      "size": 10,
+      "early_members": 0,
+      "late_members": 10,
+      "use_round_amounts": false,
+      "share_devices": false,
+      "devices": []
+    },
+    {
+      "ring_id": "R15",
+      "kind": "late_only",
+      "size": 12,
+      "early_members": 0,
+      "late_members": 12,
+      "use_round_amounts": false,
+      "share_devices": false,
+      "devices": []
+    },
+    {
+      "ring_id": "R16",
+      "kind": "late_only",
+      "size": 16,
+      "early_members": 0,
+      "late_members": 16,
+      "use_round_amounts": true,
+      "share_devices": true,
+      "devices": [
+        "DRR16_0",
+        "DRR16_1"
+      ]
+    },
+    {
+      "ring_id": "R17",
+      "kind": "late_only",
+      "size": 20,
+      "early_members": 0,
+      "late_members": 20,
+      "use_round_amounts": false,
+      "share_devices": true,
+      "devices": [
+        "DRR17_0",
+        "DRR17_1",
+        "DRR17_2",
+        "DRR17_3"
+      ]
+    }
+  ],
+  "ring_members_total": 272,
+  "ring_members_early": 160,
+  "ring_members_late": 112,
+  "extended_early_context_accounts": 532,
+  "bridging_early_members": 40,
+  "temporal_design_note": "early accounts live their full 7-14 day lifetime before the split, except bridging-ring early members and a random 20% context subset whose activity continues past the split; late accounts live 8-14 days after the split",
+  "shared_device_pairs_regular": 50,
+  "benign_clusters": {
+    "count": 34,
+    "members_early": 123,
+    "members_late": 93,
+    "clusters": [
+      {
+        "cluster_id": "BE01",
+        "cohort": "early",
+        "size": 6,
+        "devices": [
+          "DBE01_0"
+        ]
+      },
+      {
+        "cluster_id": "BE02",
+        "cohort": "early",
+        "size": 6,
+        "devices": [
+          "DBE02_0",
+          "DBE02_1"
+        ]
+      },
+      {
+        "cluster_id": "BE03",
+        "cohort": "early",
+        "size": 5,
+        "devices": [
+          "DBE03_0"
+        ]
+      },
+      {
+        "cluster_id": "BE04",
+        "cohort": "early",
+        "size": 5,
+        "devices": [
+          "DBE04_0"
+        ]
+      },
+      {
+        "cluster_id": "BE05",
+        "cohort": "early",
+        "size": 7,
+        "devices": [
+          "DBE05_0"
+        ]
+      },
+      {
+        "cluster_id": "BE06",
+        "cohort": "early",
+        "size": 6,
+        "devices": [
+          "DBE06_0"
+        ]
+      },
+      {
+        "cluster_id": "BE07",
+        "cohort": "early",
+        "size": 6,
+        "devices": [
+          "DBE07_0",
+          "DBE07_1"
+        ]
+      },
+      {
+        "cluster_id": "BE08",
+        "cohort": "early",
+        "size": 5,
+        "devices": [
+          "DBE08_0",
+          "DBE08_1"
+        ]
+      },
+      {
+        "cluster_id": "BE09",
+        "cohort": "early",
+        "size": 7,
+        "devices": [
+          "DBE09_0",
+          "DBE09_1"
+        ]
+      },
+      {
+        "cluster_id": "BE10",
+        "cohort": "early",
+        "size": 7,
+        "devices": [
+          "DBE10_0"
+        ]
+      },
+      {
+        "cluster_id": "BE11",
+        "cohort": "early",
+        "size": 8,
+        "devices": [
+          "DBE11_0",
+          "DBE11_1"
+        ]
+      },
+      {
+        "cluster_id": "BE12",
+        "cohort": "early",
+        "size": 7,
+        "devices": [
+          "DBE12_0"
+        ]
+      },
+      {
+        "cluster_id": "BE13",
+        "cohort": "early",
+        "size": 6,
+        "devices": [
+          "DBE13_0"
+        ]
+      },
+      {
+        "cluster_id": "BE14",
+        "cohort": "early",
+        "size": 6,
+        "devices": [
+          "DBE14_0",
+          "DBE14_1"
+        ]
+      },
+      {
+        "cluster_id": "BE15",
+        "cohort": "early",
+        "size": 8,
+        "devices": [
+          "DBE15_0"
+        ]
+      },
+      {
+        "cluster_id": "BE16",
+        "cohort": "early",
+        "size": 5,
+        "devices": [
+          "DBE16_0",
+          "DBE16_1"
+        ]
+      },
+      {
+        "cluster_id": "BE17",
+        "cohort": "early",
+        "size": 5,
+        "devices": [
+          "DBE17_0",
+          "DBE17_1"
+        ]
+      },
+      {
+        "cluster_id": "BE18",
+        "cohort": "early",
+        "size": 8,
+        "devices": [
+          "DBE18_0",
+          "DBE18_1"
+        ]
+      },
+      {
+        "cluster_id": "BE19",
+        "cohort": "early",
+        "size": 6,
+        "devices": [
+          "DBE19_0"
+        ]
+      },
+      {
+        "cluster_id": "BE20",
+        "cohort": "early",
+        "size": 4,
+        "devices": [
+          "DBE20_0"
+        ]
+      },
+      {
+        "cluster_id": "BL01",
+        "cohort": "late",
+        "size": 4,
+        "devices": [
+          "DBL01_0"
+        ]
+      },
+      {
+        "cluster_id": "BL02",
+        "cohort": "late",
+        "size": 8,
+        "devices": [
+          "DBL02_0",
+          "DBL02_1"
+        ]
+      },
+      {
+        "cluster_id": "BL03",
+        "cohort": "late",
+        "size": 8,
+        "devices": [
+          "DBL03_0"
+        ]
+      },
+      {
+        "cluster_id": "BL04",
+        "cohort": "late",
+        "size": 7,
+        "devices": [
+          "DBL04_0",
+          "DBL04_1"
+        ]
+      },
+      {
+        "cluster_id": "BL05",
+        "cohort": "late",
+        "size": 7,
+        "devices": [
+          "DBL05_0",
+          "DBL05_1"
+        ]
+      },
+      {
+        "cluster_id": "BL06",
+        "cohort": "late",
+        "size": 7,
+        "devices": [
+          "DBL06_0",
+          "DBL06_1"
+        ]
+      },
+      {
+        "cluster_id": "BL07",
+        "cohort": "late",
+        "size": 8,
+        "devices": [
+          "DBL07_0",
+          "DBL07_1"
+        ]
+      },
+      {
+        "cluster_id": "BL08",
+        "cohort": "late",
+        "size": 5,
+        "devices": [
+          "DBL08_0"
+        ]
+      },
+      {
+        "cluster_id": "BL09",
+        "cohort": "late",
+        "size": 5,
+        "devices": [
+          "DBL09_0",
+          "DBL09_1"
+        ]
+      },
+      {
+        "cluster_id": "BL10",
+        "cohort": "late",
+        "size": 8,
+        "devices": [
+          "DBL10_0",
+          "DBL10_1"
+        ]
+      },
+      {
+        "cluster_id": "BL11",
+        "cohort": "late",
+        "size": 5,
+        "devices": [
+          "DBL11_0"
+        ]
+      },
+      {
+        "cluster_id": "BL12",
+        "cohort": "late",
+        "size": 8,
+        "devices": [
+          "DBL12_0",
+          "DBL12_1"
+        ]
+      },
+      {
+        "cluster_id": "BL13",
+        "cohort": "late",
+        "size": 5,
+        "devices": [
+          "DBL13_0",
+          "DBL13_1"
+        ]
+      },
+      {
+        "cluster_id": "BL14",
+        "cohort": "late",
+        "size": 8,
+        "devices": [
+          "DBL14_0"
+        ]
+      }
+    ]
+  },
+  "benign_note": "benign dense clusters (label 0) share devices and transact densely but use random amounts and have no fan-in/fan-out/star-burst motifs",
+  "background_lambda": {
+    "regular": 7.0,
+    "merchant": 4.0,
+    "ring": 3.0
+  },
+  "background_mix": {
+    "exchange": 0.4,
+    "exchange_to_account_share": 0.2,
+    "merchant": 0.14,
+    "merchant_out_share": 0.15,
+    "account_to_account": 0.46,
+    "early_to_late_share": 0.15,
+    "p2p_reverse_share": 0.2
+  },
+  "ring_motifs": "Hamiltonian cycle + ~2.5 random internal edges per member + fan-in (3x2 to collector) + fan-out (distributor 2x3) + star burst (3 members x 3-5 edges into hub); bridging rings add one late->early edge per late member"
+}

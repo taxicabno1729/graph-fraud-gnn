@@ -1,0 +1,1841 @@
+{
+  "config": {
+    "seed": 26,
+    "split_time": "2026-11-16T00:00:00Z",
+    "split_rule": "train graph = edges ts < split_time; test graph = edges ts >= split_time",
+    "feature_rule": "node features are computed from ONE snapshot only; labels/ring_id never used; train-graph features have no post-split edges (asserted: 0 late accounts in pre-split edges)",
+    "threshold_rule": "F1-optimal threshold on validation scores per model (validation labels never used in training); secondary operating point: 99th percentile of validation clean scores (1% FPR target)",
+    "validation_split": "stratified 75/25 over early accounts with >=1 pre-split edge",
+    "scaler": "StandardScaler fitted on train-split target rows only",
+    "ring_buckets": [
+      {
+        "name": "small",
+        "min": 0,
+        "max": 10
+      },
+      {
+        "name": "medium",
+        "min": 11,
+        "max": 20
+      },
+      {
+        "name": "large",
+        "min": 21,
+        "max": 10000
+      }
+    ],
+    "torch_version": "2.8.0"
+  },
+  "dataset": {
+    "nodes": 4000,
+    "early_targets": 2500,
+    "late_targets": 1460,
+    "exchange_context": 40,
+    "roles": {
+      "regular": 3638,
+      "ring": 272,
+      "merchant": 50,
+      "exchange": 40
+    },
+    "edges": {
+      "total": 27723,
+      "pre_split": 15956,
+      "post_split": 11767,
+      "ring_edges": 1398
+    },
+    "rings": {
+      "total": 17,
+      "members_total": 272,
+      "members_early": 160,
+      "members_late": 112,
+      "specs": [
+        {
+          "ring_id": "R01",
+          "kind": "early_only",
+          "size": 8,
+          "early_members": 8,
+          "late_members": 0,
+          "use_round_amounts": true,
+          "share_devices": true,
+          "devices": [
+            "DRR01_0",
+            "DRR01_1"
+          ]
+        },
+        {
+          "ring_id": "R02",
+          "kind": "early_only",
+          "size": 10,
+          "early_members": 10,
+          "late_members": 0,
+          "use_round_amounts": false,
+          "share_devices": false,
+          "devices": []
+        },
+        {
+          "ring_id": "R03",
+          "kind": "early_only",
+          "size": 12,
+          "early_members": 12,
+          "late_members": 0,
+          "use_round_amounts": true,
+          "share_devices": false,
+          "devices": []
+        },
+        {
+          "ring_id": "R04",
+          "kind": "early_only",
+          "size": 15,
+          "early_members": 15,
+          "late_members": 0,
+          "use_round_amounts": false,
+          "share_devices": true,
+          "devices": [
+            "DRR04_0",
+            "DRR04_1",
+            "DRR04_2",
+            "DRR04_3"
+          ]
+        },
+        {
+          "ring_id": "R05",
+          "kind": "early_only",
+          "size": 18,
+          "early_members": 18,
+          "late_members": 0,
+          "use_round_amounts": true,
+          "share_devices": false,
+          "devices": []
+        },
+        {
+          "ring_id": "R06",
+          "kind": "early_only",
+          "size": 25,
+          "early_members": 25,
+          "late_members": 0,
+          "use_round_amounts": false,
+          "share_devices": false,
+          "devices": []
+        },
+        {
+          "ring_id": "R07",
+          "kind": "early_only",
+          "size": 32,
+          "early_members": 32,
+          "late_members": 0,
+          "use_round_amounts": true,
+          "share_devices": false,
+          "devices": []
+        },
+        {
+          "ring_id": "R08",
+          "kind": "bridging",
+          "size": 14,
+          "early_members": 7,
+          "late_members": 7,
+          "use_round_amounts": false,
+          "share_devices": false,
+          "devices": []
+        },
+        {
+          "ring_id": "R09",
+          "kind": "bridging",
+          "size": 18,
+          "early_members": 9,
+          "late_members": 9,
+          "use_round_amounts": false,
+          "share_devices": true,
+          "devices": [
+            "DRR09_0",
+            "DRR09_1",
+            "DRR09_2",
+            "DRR09_3"
+          ]
+        },
+        {
+          "ring_id": "R10",
+          "kind": "bridging",
+          "size": 22,
+          "early_members": 11,
+          "late_members": 11,
+          "use_round_amounts": true,
+          "share_devices": true,
+          "devices": [
+            "DRR10_0",
+            "DRR10_1",
+            "DRR10_2",
+            "DRR10_3"
+          ]
+        },
+        {
+          "ring_id": "R11",
+          "kind": "bridging",
+          "size": 26,
+          "early_members": 13,
+          "late_members": 13,
+          "use_round_amounts": false,
+          "share_devices": false,
+          "devices": []
+        },
+        {
+          "ring_id": "R12",
+          "kind": "late_only",
+          "size": 6,
+          "early_members": 0,
+          "late_members": 6,
+          "use_round_amounts": false,
+          "share_devices": true,
+          "devices": [
+            "DRR12_0",
+            "DRR12_1"
+          ]
+        },
+        {
+          "ring_id": "R13",
+          "kind": "late_only",
+          "size": 8,
+          "early_members": 0,
+          "late_members": 8,
+          "use_round_amounts": false,
+          "share_devices": false,
+          "devices": []
+        },
+        {
+          "ring_id": "R14",
+          "kind": "late_only",
+          "size": 10,
+          "early_members": 0,
+          "late_members": 10,
+          "use_round_amounts": false,
+          "share_devices": false,
+          "devices": []
+        },
+        {
+          "ring_id": "R15",
+          "kind": "late_only",
+          "size": 12,
+          "early_members": 0,
+          "late_members": 12,
+          "use_round_amounts": false,
+          "share_devices": false,
+          "devices": []
+        },
+        {
+          "ring_id": "R16",
+          "kind": "late_only",
+          "size": 16,
+          "early_members": 0,
+          "late_members": 16,
+          "use_round_amounts": true,
+          "share_devices": true,
+          "devices": [
+            "DRR16_0",
+            "DRR16_1"
+          ]
+        },
+        {
+          "ring_id": "R17",
+          "kind": "late_only",
+          "size": 20,
+          "early_members": 0,
+          "late_members": 20,
+          "use_round_amounts": false,
+          "share_devices": true,
+          "devices": [
+            "DRR17_0",
+            "DRR17_1",
+            "DRR17_2",
+            "DRR17_3"
+          ]
+        }
+      ],
+      "round_amount_rings": 6,
+      "shared_device_rings": 7
+    },
+    "benign_clusters": {
+      "count": 34,
+      "members_early": 123,
+      "members_late": 93
+    },
+    "early_context_accounts_post_split": 532
+  },
+  "split": {
+    "train": {
+      "accounts": 1874,
+      "positives": 120,
+      "positive_rate": 0.064,
+      "label": "early accounts with >=1 pre-split edge; 75% split"
+    },
+    "val": {
+      "accounts": 625,
+      "positives": 40,
+      "positive_rate": 0.064,
+      "label": "early accounts with >=1 pre-split edge; 25% split"
+    },
+    "test": {
+      "accounts": 1460,
+      "positives": 112,
+      "positive_rate": 0.0767,
+      "label": "all late accounts",
+      "rings_present": 10,
+      "ring_kinds_present": [
+        "bridging",
+        "late_only"
+      ]
+    },
+    "early_accounts_without_pre_split_edge": 1,
+    "graph_edges": {
+      "train_graph": 15956,
+      "test_graph": 11767
+    },
+    "leakage_checks": {
+      "late_accounts_in_pre_split_edges": 0,
+      "test_accounts_in_train_targets": 0,
+      "feature_builder_inputs": [
+        "edges snapshot",
+        "created_day",
+        "kyc_tier"
+      ]
+    }
+  },
+  "features": {
+    "columns": [
+      "in_degree_log",
+      "out_degree_log",
+      "degree_log",
+      "unique_counterparties_log",
+      "weighted_in_log",
+      "weighted_out_log",
+      "reciprocity",
+      "clustering",
+      "neighbor_mean_degree_log",
+      "two_hop_size_log",
+      "component_size_log",
+      "pagerank_log",
+      "mean_amount_log",
+      "round_amount_share",
+      "channel_diversity",
+      "n_devices",
+      "shared_device_count",
+      "account_age_days",
+      "kyc_tier"
+    ],
+    "graph_features": [
+      "in_degree_log",
+      "out_degree_log",
+      "degree_log",
+      "unique_counterparties_log",
+      "weighted_in_log",
+      "weighted_out_log",
+      "reciprocity",
+      "clustering",
+      "neighbor_mean_degree_log",
+      "two_hop_size_log",
+      "component_size_log",
+      "pagerank_log"
+    ],
+    "attribute_features": [
+      "mean_amount_log",
+      "round_amount_share",
+      "channel_diversity",
+      "n_devices",
+      "shared_device_count",
+      "account_age_days",
+      "kyc_tier"
+    ],
+    "scaler_fit_on": "train-split early target rows only"
+  },
+  "models": {
+    "logistic_regression": {
+      "model": "LogisticRegression(class_weight='balanced', C=1.0, max_iter=2000)",
+      "thresholds": {
+        "val_f1": 0.856271,
+        "val_fpr1": 0.865718
+      },
+      "val": {
+        "roc_auc": 0.9818,
+        "pr_auc": 0.883,
+        "threshold_chosen": 0.856271
+      },
+      "test": {
+        "roc_auc": 0.9613,
+        "pr_auc": 0.7964,
+        "brier": 0.0791,
+        "ece": 0.1459,
+        "threshold": 0.856271,
+        "tp": 81,
+        "fp": 28,
+        "fn": 31,
+        "tn": 1320,
+        "precision": 0.7431,
+        "recall": 0.7232,
+        "f1": 0.733,
+        "fpr": 0.0208,
+        "tpr": 0.7232,
+        "alerts": 109,
+        "alert_rate": 0.0747
+      },
+      "test_at_val_fpr1": {
+        "roc_auc": 0.9613,
+        "pr_auc": 0.7964,
+        "brier": 0.0791,
+        "ece": 0.1459,
+        "threshold": 0.865718,
+        "tp": 80,
+        "fp": 25,
+        "fn": 32,
+        "tn": 1323,
+        "precision": 0.7619,
+        "recall": 0.7143,
+        "f1": 0.7373,
+        "fpr": 0.0185,
+        "tpr": 0.7143,
+        "alerts": 105,
+        "alert_rate": 0.0719
+      },
+      "ring_metrics": {
+        "rings": [
+          {
+            "ring_id": "R08",
+            "kind": "bridging",
+            "size": 14,
+            "late_members": 7,
+            "flagged": 5,
+            "member_recall": 0.7143
+          },
+          {
+            "ring_id": "R09",
+            "kind": "bridging",
+            "size": 18,
+            "late_members": 9,
+            "flagged": 5,
+            "member_recall": 0.5556
+          },
+          {
+            "ring_id": "R10",
+            "kind": "bridging",
+            "size": 22,
+            "late_members": 11,
+            "flagged": 11,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R11",
+            "kind": "bridging",
+            "size": 26,
+            "late_members": 13,
+            "flagged": 8,
+            "member_recall": 0.6154
+          },
+          {
+            "ring_id": "R12",
+            "kind": "late_only",
+            "size": 6,
+            "late_members": 6,
+            "flagged": 6,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R13",
+            "kind": "late_only",
+            "size": 8,
+            "late_members": 8,
+            "flagged": 5,
+            "member_recall": 0.625
+          },
+          {
+            "ring_id": "R14",
+            "kind": "late_only",
+            "size": 10,
+            "late_members": 10,
+            "flagged": 9,
+            "member_recall": 0.9
+          },
+          {
+            "ring_id": "R15",
+            "kind": "late_only",
+            "size": 12,
+            "late_members": 12,
+            "flagged": 9,
+            "member_recall": 0.75
+          },
+          {
+            "ring_id": "R16",
+            "kind": "late_only",
+            "size": 16,
+            "late_members": 16,
+            "flagged": 14,
+            "member_recall": 0.875
+          },
+          {
+            "ring_id": "R17",
+            "kind": "late_only",
+            "size": 20,
+            "late_members": 20,
+            "flagged": 9,
+            "member_recall": 0.45
+          }
+        ],
+        "ring_any_detected_rate": 1.0,
+        "ring_majority_detected_rate": 0.9,
+        "by_size_bucket": {
+          "small": {
+            "rings": 3,
+            "late_members": 24,
+            "flagged": 20,
+            "member_recall": 0.8333,
+            "rings_any_detected": 3
+          },
+          "medium": {
+            "rings": 5,
+            "late_members": 64,
+            "flagged": 42,
+            "member_recall": 0.6562,
+            "rings_any_detected": 5
+          },
+          "large": {
+            "rings": 2,
+            "late_members": 24,
+            "flagged": 19,
+            "member_recall": 0.7917,
+            "rings_any_detected": 2
+          }
+        }
+      },
+      "ring_metrics_at_val_fpr1": {
+        "rings": [
+          {
+            "ring_id": "R08",
+            "kind": "bridging",
+            "size": 14,
+            "late_members": 7,
+            "flagged": 4,
+            "member_recall": 0.5714
+          },
+          {
+            "ring_id": "R09",
+            "kind": "bridging",
+            "size": 18,
+            "late_members": 9,
+            "flagged": 5,
+            "member_recall": 0.5556
+          },
+          {
+            "ring_id": "R10",
+            "kind": "bridging",
+            "size": 22,
+            "late_members": 11,
+            "flagged": 11,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R11",
+            "kind": "bridging",
+            "size": 26,
+            "late_members": 13,
+            "flagged": 8,
+            "member_recall": 0.6154
+          },
+          {
+            "ring_id": "R12",
+            "kind": "late_only",
+            "size": 6,
+            "late_members": 6,
+            "flagged": 6,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R13",
+            "kind": "late_only",
+            "size": 8,
+            "late_members": 8,
+            "flagged": 5,
+            "member_recall": 0.625
+          },
+          {
+            "ring_id": "R14",
+            "kind": "late_only",
+            "size": 10,
+            "late_members": 10,
+            "flagged": 9,
+            "member_recall": 0.9
+          },
+          {
+            "ring_id": "R15",
+            "kind": "late_only",
+            "size": 12,
+            "late_members": 12,
+            "flagged": 9,
+            "member_recall": 0.75
+          },
+          {
+            "ring_id": "R16",
+            "kind": "late_only",
+            "size": 16,
+            "late_members": 16,
+            "flagged": 14,
+            "member_recall": 0.875
+          },
+          {
+            "ring_id": "R17",
+            "kind": "late_only",
+            "size": 20,
+            "late_members": 20,
+            "flagged": 9,
+            "member_recall": 0.45
+          }
+        ],
+        "ring_any_detected_rate": 1.0,
+        "ring_majority_detected_rate": 0.9,
+        "by_size_bucket": {
+          "small": {
+            "rings": 3,
+            "late_members": 24,
+            "flagged": 20,
+            "member_recall": 0.8333,
+            "rings_any_detected": 3
+          },
+          "medium": {
+            "rings": 5,
+            "late_members": 64,
+            "flagged": 41,
+            "member_recall": 0.6406,
+            "rings_any_detected": 5
+          },
+          "large": {
+            "rings": 2,
+            "late_members": 24,
+            "flagged": 19,
+            "member_recall": 0.7917,
+            "rings_any_detected": 2
+          }
+        }
+      },
+      "error_analysis": {
+        "false_positives": 28,
+        "false_negatives": 31,
+        "fp_by_role": {
+          "merchant": 0,
+          "regular": 28,
+          "ring": 0
+        },
+        "fp_high_degree_count": 0,
+        "fp_high_degree_share": 0.0,
+        "high_degree_cut": 40,
+        "exchange_context_flagged": 40,
+        "exchange_context_n": 40,
+        "exchange_context_flag_rate": 1.0,
+        "top_false_positives": [
+          {
+            "account_id": "A03513",
+            "role": "regular",
+            "degree": 12,
+            "score": 0.9995,
+            "round_amount_share": 0.0,
+            "shared_device_count": 4.0
+          },
+          {
+            "account_id": "A02505",
+            "role": "regular",
+            "degree": 10,
+            "score": 0.9965,
+            "round_amount_share": 0.0,
+            "shared_device_count": 4.0
+          },
+          {
+            "account_id": "A03094",
+            "role": "regular",
+            "degree": 15,
+            "score": 0.9871,
+            "round_amount_share": 0.0,
+            "shared_device_count": 4.0
+          },
+          {
+            "account_id": "A03936",
+            "role": "regular",
+            "degree": 13,
+            "score": 0.9848,
+            "round_amount_share": 0.1111,
+            "shared_device_count": 2.0
+          },
+          {
+            "account_id": "A03842",
+            "role": "regular",
+            "degree": 12,
+            "score": 0.9791,
+            "round_amount_share": 0.0,
+            "shared_device_count": 7.0
+          },
+          {
+            "account_id": "A03195",
+            "role": "regular",
+            "degree": 7,
+            "score": 0.9769,
+            "round_amount_share": 0.0,
+            "shared_device_count": 0.0
+          },
+          {
+            "account_id": "A02735",
+            "role": "regular",
+            "degree": 8,
+            "score": 0.9765,
+            "round_amount_share": 0.0,
+            "shared_device_count": 0.0
+          },
+          {
+            "account_id": "A02764",
+            "role": "regular",
+            "degree": 17,
+            "score": 0.9692,
+            "round_amount_share": 0.0,
+            "shared_device_count": 2.0
+          },
+          {
+            "account_id": "A02732",
+            "role": "regular",
+            "degree": 16,
+            "score": 0.9686,
+            "round_amount_share": 0.0,
+            "shared_device_count": 2.0
+          },
+          {
+            "account_id": "A02733",
+            "role": "regular",
+            "degree": 10,
+            "score": 0.9617,
+            "round_amount_share": 0.0,
+            "shared_device_count": 2.0
+          },
+          {
+            "account_id": "A03811",
+            "role": "regular",
+            "degree": 11,
+            "score": 0.9611,
+            "round_amount_share": 0.0,
+            "shared_device_count": 4.0
+          },
+          {
+            "account_id": "A03739",
+            "role": "regular",
+            "degree": 12,
+            "score": 0.9582,
+            "round_amount_share": 0.0,
+            "shared_device_count": 1.0
+          }
+        ],
+        "missed_ring_members": [
+          {
+            "account_id": "A02585",
+            "ring_id": "R14",
+            "ring_size": 10,
+            "ring_kind": "late_only",
+            "score": 0.78
+          },
+          {
+            "account_id": "A02620",
+            "ring_id": "R17",
+            "ring_size": 20,
+            "ring_kind": "late_only",
+            "score": 0.1213
+          },
+          {
+            "account_id": "A02645",
+            "ring_id": "R11",
+            "ring_size": 26,
+            "ring_kind": "bridging",
+            "score": 0.1854
+          },
+          {
+            "account_id": "A02673",
+            "ring_id": "R15",
+            "ring_size": 12,
+            "ring_kind": "late_only",
+            "score": 0.6581
+          },
+          {
+            "account_id": "A02699",
+            "ring_id": "R15",
+            "ring_size": 12,
+            "ring_kind": "late_only",
+            "score": 0.8278
+          },
+          {
+            "account_id": "A02769",
+            "ring_id": "R17",
+            "ring_size": 20,
+            "ring_kind": "late_only",
+            "score": 0.3055
+          },
+          {
+            "account_id": "A02774",
+            "ring_id": "R17",
+            "ring_size": 20,
+            "ring_kind": "late_only",
+            "score": 0.7553
+          },
+          {
+            "account_id": "A02902",
+            "ring_id": "R17",
+            "ring_size": 20,
+            "ring_kind": "late_only",
+            "score": 0.4259
+          },
+          {
+            "account_id": "A02998",
+            "ring_id": "R08",
+            "ring_size": 14,
+            "ring_kind": "bridging",
+            "score": 0.5036
+          },
+          {
+            "account_id": "A03034",
+            "ring_id": "R11",
+            "ring_size": 26,
+            "ring_kind": "bridging",
+            "score": 0.3574
+          },
+          {
+            "account_id": "A03080",
+            "ring_id": "R17",
+            "ring_size": 20,
+            "ring_kind": "late_only",
+            "score": 0.45
+          },
+          {
+            "account_id": "A03090",
+            "ring_id": "R11",
+            "ring_size": 26,
+            "ring_kind": "bridging",
+            "score": 0.6095
+          }
+        ]
+      }
+    },
+    "label_propagation": {
+      "model": "label spreading, alpha=0.85, 30 iters, two-class prior; score = fraud mass / total mass",
+      "seeds_validation": "train-split early labels only (train graph)",
+      "seeds_test": "all early account labels (train + val, 2500 seeds; test graph)",
+      "thresholds": {
+        "val_f1": 0.161467,
+        "val_fpr1": 0.148819
+      },
+      "val": {
+        "roc_auc": 0.9991,
+        "pr_auc": 0.9851,
+        "threshold_chosen": 0.161467
+      },
+      "test": {
+        "roc_auc": 0.6363,
+        "pr_auc": 0.4303,
+        "brier": 0.0586,
+        "ece": 0.0757,
+        "threshold": 0.161467,
+        "tp": 45,
+        "fp": 157,
+        "fn": 67,
+        "tn": 1191,
+        "precision": 0.2228,
+        "recall": 0.4018,
+        "f1": 0.2866,
+        "fpr": 0.1165,
+        "tpr": 0.4018,
+        "alerts": 202,
+        "alert_rate": 0.1384
+      },
+      "test_at_val_fpr1": {
+        "roc_auc": 0.6363,
+        "pr_auc": 0.4303,
+        "brier": 0.0586,
+        "ece": 0.0757,
+        "threshold": 0.148819,
+        "tp": 45,
+        "fp": 186,
+        "fn": 67,
+        "tn": 1162,
+        "precision": 0.1948,
+        "recall": 0.4018,
+        "f1": 0.2624,
+        "fpr": 0.138,
+        "tpr": 0.4018,
+        "alerts": 231,
+        "alert_rate": 0.1582
+      },
+      "ring_metrics": {
+        "rings": [
+          {
+            "ring_id": "R08",
+            "kind": "bridging",
+            "size": 14,
+            "late_members": 7,
+            "flagged": 7,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R09",
+            "kind": "bridging",
+            "size": 18,
+            "late_members": 9,
+            "flagged": 9,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R10",
+            "kind": "bridging",
+            "size": 22,
+            "late_members": 11,
+            "flagged": 11,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R11",
+            "kind": "bridging",
+            "size": 26,
+            "late_members": 13,
+            "flagged": 13,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R12",
+            "kind": "late_only",
+            "size": 6,
+            "late_members": 6,
+            "flagged": 2,
+            "member_recall": 0.3333
+          },
+          {
+            "ring_id": "R13",
+            "kind": "late_only",
+            "size": 8,
+            "late_members": 8,
+            "flagged": 0,
+            "member_recall": 0.0
+          },
+          {
+            "ring_id": "R14",
+            "kind": "late_only",
+            "size": 10,
+            "late_members": 10,
+            "flagged": 0,
+            "member_recall": 0.0
+          },
+          {
+            "ring_id": "R15",
+            "kind": "late_only",
+            "size": 12,
+            "late_members": 12,
+            "flagged": 0,
+            "member_recall": 0.0
+          },
+          {
+            "ring_id": "R16",
+            "kind": "late_only",
+            "size": 16,
+            "late_members": 16,
+            "flagged": 2,
+            "member_recall": 0.125
+          },
+          {
+            "ring_id": "R17",
+            "kind": "late_only",
+            "size": 20,
+            "late_members": 20,
+            "flagged": 1,
+            "member_recall": 0.05
+          }
+        ],
+        "ring_any_detected_rate": 0.7,
+        "ring_majority_detected_rate": 0.4,
+        "by_size_bucket": {
+          "small": {
+            "rings": 3,
+            "late_members": 24,
+            "flagged": 2,
+            "member_recall": 0.0833,
+            "rings_any_detected": 1
+          },
+          "medium": {
+            "rings": 5,
+            "late_members": 64,
+            "flagged": 19,
+            "member_recall": 0.2969,
+            "rings_any_detected": 4
+          },
+          "large": {
+            "rings": 2,
+            "late_members": 24,
+            "flagged": 24,
+            "member_recall": 1.0,
+            "rings_any_detected": 2
+          }
+        }
+      },
+      "ring_metrics_at_val_fpr1": {
+        "rings": [
+          {
+            "ring_id": "R08",
+            "kind": "bridging",
+            "size": 14,
+            "late_members": 7,
+            "flagged": 7,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R09",
+            "kind": "bridging",
+            "size": 18,
+            "late_members": 9,
+            "flagged": 9,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R10",
+            "kind": "bridging",
+            "size": 22,
+            "late_members": 11,
+            "flagged": 11,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R11",
+            "kind": "bridging",
+            "size": 26,
+            "late_members": 13,
+            "flagged": 13,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R12",
+            "kind": "late_only",
+            "size": 6,
+            "late_members": 6,
+            "flagged": 2,
+            "member_recall": 0.3333
+          },
+          {
+            "ring_id": "R13",
+            "kind": "late_only",
+            "size": 8,
+            "late_members": 8,
+            "flagged": 0,
+            "member_recall": 0.0
+          },
+          {
+            "ring_id": "R14",
+            "kind": "late_only",
+            "size": 10,
+            "late_members": 10,
+            "flagged": 0,
+            "member_recall": 0.0
+          },
+          {
+            "ring_id": "R15",
+            "kind": "late_only",
+            "size": 12,
+            "late_members": 12,
+            "flagged": 0,
+            "member_recall": 0.0
+          },
+          {
+            "ring_id": "R16",
+            "kind": "late_only",
+            "size": 16,
+            "late_members": 16,
+            "flagged": 2,
+            "member_recall": 0.125
+          },
+          {
+            "ring_id": "R17",
+            "kind": "late_only",
+            "size": 20,
+            "late_members": 20,
+            "flagged": 1,
+            "member_recall": 0.05
+          }
+        ],
+        "ring_any_detected_rate": 0.7,
+        "ring_majority_detected_rate": 0.4,
+        "by_size_bucket": {
+          "small": {
+            "rings": 3,
+            "late_members": 24,
+            "flagged": 2,
+            "member_recall": 0.0833,
+            "rings_any_detected": 1
+          },
+          "medium": {
+            "rings": 5,
+            "late_members": 64,
+            "flagged": 19,
+            "member_recall": 0.2969,
+            "rings_any_detected": 4
+          },
+          "large": {
+            "rings": 2,
+            "late_members": 24,
+            "flagged": 24,
+            "member_recall": 1.0,
+            "rings_any_detected": 2
+          }
+        }
+      },
+      "error_analysis": {
+        "false_positives": 157,
+        "false_negatives": 67,
+        "fp_by_role": {
+          "merchant": 0,
+          "regular": 157,
+          "ring": 0
+        },
+        "fp_high_degree_count": 0,
+        "fp_high_degree_share": 0.0,
+        "high_degree_cut": 40,
+        "exchange_context_flagged": 1,
+        "exchange_context_n": 40,
+        "exchange_context_flag_rate": 0.025,
+        "top_false_positives": [
+          {
+            "account_id": "A02532",
+            "role": "regular",
+            "degree": 7,
+            "score": 0.4003,
+            "round_amount_share": 0.0,
+            "shared_device_count": 0.0
+          },
+          {
+            "account_id": "A03407",
+            "role": "regular",
+            "degree": 7,
+            "score": 0.3989,
+            "round_amount_share": 0.0,
+            "shared_device_count": 0.0
+          },
+          {
+            "account_id": "A03547",
+            "role": "regular",
+            "degree": 10,
+            "score": 0.3897,
+            "round_amount_share": 0.0,
+            "shared_device_count": 0.0
+          },
+          {
+            "account_id": "A03055",
+            "role": "regular",
+            "degree": 7,
+            "score": 0.3894,
+            "round_amount_share": 0.0,
+            "shared_device_count": 0.0
+          },
+          {
+            "account_id": "A02864",
+            "role": "regular",
+            "degree": 14,
+            "score": 0.3857,
+            "round_amount_share": 0.0,
+            "shared_device_count": 0.0
+          },
+          {
+            "account_id": "A02796",
+            "role": "regular",
+            "degree": 10,
+            "score": 0.3825,
+            "round_amount_share": 0.0,
+            "shared_device_count": 0.0
+          },
+          {
+            "account_id": "A02744",
+            "role": "regular",
+            "degree": 4,
+            "score": 0.3599,
+            "round_amount_share": 0.0,
+            "shared_device_count": 0.0
+          },
+          {
+            "account_id": "A03677",
+            "role": "regular",
+            "degree": 10,
+            "score": 0.3362,
+            "round_amount_share": 0.0,
+            "shared_device_count": 0.0
+          },
+          {
+            "account_id": "A03943",
+            "role": "regular",
+            "degree": 11,
+            "score": 0.3337,
+            "round_amount_share": 0.0,
+            "shared_device_count": 0.0
+          },
+          {
+            "account_id": "A03707",
+            "role": "regular",
+            "degree": 10,
+            "score": 0.3269,
+            "round_amount_share": 0.0,
+            "shared_device_count": 0.0
+          },
+          {
+            "account_id": "A02639",
+            "role": "regular",
+            "degree": 11,
+            "score": 0.3228,
+            "round_amount_share": 0.0,
+            "shared_device_count": 0.0
+          },
+          {
+            "account_id": "A03479",
+            "role": "regular",
+            "degree": 11,
+            "score": 0.3136,
+            "round_amount_share": 0.0,
+            "shared_device_count": 0.0
+          }
+        ],
+        "missed_ring_members": [
+          {
+            "account_id": "A02509",
+            "ring_id": "R16",
+            "ring_size": 16,
+            "ring_kind": "late_only",
+            "score": 0.1147
+          },
+          {
+            "account_id": "A02511",
+            "ring_id": "R16",
+            "ring_size": 16,
+            "ring_kind": "late_only",
+            "score": 0.1162
+          },
+          {
+            "account_id": "A02521",
+            "ring_id": "R15",
+            "ring_size": 12,
+            "ring_kind": "late_only",
+            "score": 0.1141
+          },
+          {
+            "account_id": "A02548",
+            "ring_id": "R13",
+            "ring_size": 8,
+            "ring_kind": "late_only",
+            "score": 0.1009
+          },
+          {
+            "account_id": "A02560",
+            "ring_id": "R13",
+            "ring_size": 8,
+            "ring_kind": "late_only",
+            "score": 0.1211
+          },
+          {
+            "account_id": "A02585",
+            "ring_id": "R14",
+            "ring_size": 10,
+            "ring_kind": "late_only",
+            "score": 0.0957
+          },
+          {
+            "account_id": "A02592",
+            "ring_id": "R14",
+            "ring_size": 10,
+            "ring_kind": "late_only",
+            "score": 0.0854
+          },
+          {
+            "account_id": "A02597",
+            "ring_id": "R17",
+            "ring_size": 20,
+            "ring_kind": "late_only",
+            "score": 0.1218
+          },
+          {
+            "account_id": "A02602",
+            "ring_id": "R13",
+            "ring_size": 8,
+            "ring_kind": "late_only",
+            "score": 0.1374
+          },
+          {
+            "account_id": "A02611",
+            "ring_id": "R17",
+            "ring_size": 20,
+            "ring_kind": "late_only",
+            "score": 0.0629
+          },
+          {
+            "account_id": "A02616",
+            "ring_id": "R12",
+            "ring_size": 6,
+            "ring_kind": "late_only",
+            "score": 0.0881
+          },
+          {
+            "account_id": "A02620",
+            "ring_id": "R17",
+            "ring_size": 20,
+            "ring_kind": "late_only",
+            "score": 0.1078
+          }
+        ]
+      }
+    },
+    "gcn": {
+      "model": "2-layer GCN, A_norm = D^-1/2 (A_und + I) D^-1/2, hidden 32, dropout 0.3, ReLU",
+      "hyperparameters": {
+        "hidden": 32,
+        "dropout": 0.3,
+        "lr": 0.01,
+        "weight_decay": 0.0005,
+        "epochs_max": 200,
+        "patience": 20,
+        "threads": 1,
+        "loss": "BCEWithLogitsLoss(pos_weight)"
+      },
+      "training": {
+        "best_epoch": 5,
+        "epochs_run": 25,
+        "best_val_pr_auc": 0.9492,
+        "n_parameters": 673,
+        "pos_weight": 14.6167,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.3497,
+            "val_pr_auc": 0.3702
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.291,
+            "val_pr_auc": 0.7715
+          },
+          {
+            "epoch": 3,
+            "train_loss": 1.2351,
+            "val_pr_auc": 0.9231
+          },
+          {
+            "epoch": 4,
+            "train_loss": 1.1978,
+            "val_pr_auc": 0.9464
+          },
+          {
+            "epoch": 5,
+            "train_loss": 1.1543,
+            "val_pr_auc": 0.9492
+          },
+          {
+            "epoch": 6,
+            "train_loss": 1.1048,
+            "val_pr_auc": 0.9476
+          },
+          {
+            "epoch": 7,
+            "train_loss": 1.0556,
+            "val_pr_auc": 0.9463
+          },
+          {
+            "epoch": 8,
+            "train_loss": 1.0109,
+            "val_pr_auc": 0.9466
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.9582,
+            "val_pr_auc": 0.947
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.9111,
+            "val_pr_auc": 0.9439
+          },
+          {
+            "epoch": 11,
+            "train_loss": 0.874,
+            "val_pr_auc": 0.9452
+          },
+          {
+            "epoch": 12,
+            "train_loss": 0.8164,
+            "val_pr_auc": 0.9444
+          },
+          {
+            "epoch": 13,
+            "train_loss": 0.769,
+            "val_pr_auc": 0.943
+          },
+          {
+            "epoch": 14,
+            "train_loss": 0.727,
+            "val_pr_auc": 0.9414
+          },
+          {
+            "epoch": 15,
+            "train_loss": 0.6753,
+            "val_pr_auc": 0.9399
+          },
+          {
+            "epoch": 16,
+            "train_loss": 0.619,
+            "val_pr_auc": 0.9362
+          },
+          {
+            "epoch": 17,
+            "train_loss": 0.5905,
+            "val_pr_auc": 0.9338
+          },
+          {
+            "epoch": 18,
+            "train_loss": 0.5458,
+            "val_pr_auc": 0.9298
+          },
+          {
+            "epoch": 19,
+            "train_loss": 0.5162,
+            "val_pr_auc": 0.9284
+          },
+          {
+            "epoch": 20,
+            "train_loss": 0.4715,
+            "val_pr_auc": 0.9235
+          },
+          {
+            "epoch": 21,
+            "train_loss": 0.4368,
+            "val_pr_auc": 0.9242
+          },
+          {
+            "epoch": 22,
+            "train_loss": 0.4142,
+            "val_pr_auc": 0.9188
+          },
+          {
+            "epoch": 23,
+            "train_loss": 0.3894,
+            "val_pr_auc": 0.9192
+          },
+          {
+            "epoch": 24,
+            "train_loss": 0.3692,
+            "val_pr_auc": 0.9198
+          },
+          {
+            "epoch": 25,
+            "train_loss": 0.3413,
+            "val_pr_auc": 0.9216
+          }
+        ]
+      },
+      "thresholds": {
+        "val_f1": 0.56826,
+        "val_fpr1": 0.569057
+      },
+      "val": {
+        "roc_auc": 0.9965,
+        "pr_auc": 0.9492,
+        "threshold_chosen": 0.56826
+      },
+      "test": {
+        "roc_auc": 0.9966,
+        "pr_auc": 0.9742,
+        "brier": 0.2753,
+        "ece": 0.5078,
+        "threshold": 0.56826,
+        "tp": 111,
+        "fp": 112,
+        "fn": 1,
+        "tn": 1236,
+        "precision": 0.4978,
+        "recall": 0.9911,
+        "f1": 0.6627,
+        "fpr": 0.0831,
+        "tpr": 0.9911,
+        "alerts": 223,
+        "alert_rate": 0.1527
+      },
+      "test_at_val_fpr1": {
+        "roc_auc": 0.9966,
+        "pr_auc": 0.9742,
+        "brier": 0.2753,
+        "ece": 0.5078,
+        "threshold": 0.569057,
+        "tp": 111,
+        "fp": 109,
+        "fn": 1,
+        "tn": 1239,
+        "precision": 0.5045,
+        "recall": 0.9911,
+        "f1": 0.6687,
+        "fpr": 0.0809,
+        "tpr": 0.9911,
+        "alerts": 220,
+        "alert_rate": 0.1507
+      },
+      "ring_metrics": {
+        "rings": [
+          {
+            "ring_id": "R08",
+            "kind": "bridging",
+            "size": 14,
+            "late_members": 7,
+            "flagged": 7,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R09",
+            "kind": "bridging",
+            "size": 18,
+            "late_members": 9,
+            "flagged": 9,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R10",
+            "kind": "bridging",
+            "size": 22,
+            "late_members": 11,
+            "flagged": 11,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R11",
+            "kind": "bridging",
+            "size": 26,
+            "late_members": 13,
+            "flagged": 13,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R12",
+            "kind": "late_only",
+            "size": 6,
+            "late_members": 6,
+            "flagged": 6,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R13",
+            "kind": "late_only",
+            "size": 8,
+            "late_members": 8,
+            "flagged": 8,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R14",
+            "kind": "late_only",
+            "size": 10,
+            "late_members": 10,
+            "flagged": 10,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R15",
+            "kind": "late_only",
+            "size": 12,
+            "late_members": 12,
+            "flagged": 11,
+            "member_recall": 0.9167
+          },
+          {
+            "ring_id": "R16",
+            "kind": "late_only",
+            "size": 16,
+            "late_members": 16,
+            "flagged": 16,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R17",
+            "kind": "late_only",
+            "size": 20,
+            "late_members": 20,
+            "flagged": 20,
+            "member_recall": 1.0
+          }
+        ],
+        "ring_any_detected_rate": 1.0,
+        "ring_majority_detected_rate": 1.0,
+        "by_size_bucket": {
+          "small": {
+            "rings": 3,
+            "late_members": 24,
+            "flagged": 24,
+            "member_recall": 1.0,
+            "rings_any_detected": 3
+          },
+          "medium": {
+            "rings": 5,
+            "late_members": 64,
+            "flagged": 63,
+            "member_recall": 0.9844,
+            "rings_any_detected": 5
+          },
+          "large": {
+            "rings": 2,
+            "late_members": 24,
+            "flagged": 24,
+            "member_recall": 1.0,
+            "rings_any_detected": 2
+          }
+        }
+      },
+      "ring_metrics_at_val_fpr1": {
+        "rings": [
+          {
+            "ring_id": "R08",
+            "kind": "bridging",
+            "size": 14,
+            "late_members": 7,
+            "flagged": 7,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R09",
+            "kind": "bridging",
+            "size": 18,
+            "late_members": 9,
+            "flagged": 9,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R10",
+            "kind": "bridging",
+            "size": 22,
+            "late_members": 11,
+            "flagged": 11,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R11",
+            "kind": "bridging",
+            "size": 26,
+            "late_members": 13,
+            "flagged": 13,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R12",
+            "kind": "late_only",
+            "size": 6,
+            "late_members": 6,
+            "flagged": 6,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R13",
+            "kind": "late_only",
+            "size": 8,
+            "late_members": 8,
+            "flagged": 8,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R14",
+            "kind": "late_only",
+            "size": 10,
+            "late_members": 10,
+            "flagged": 10,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R15",
+            "kind": "late_only",
+            "size": 12,
+            "late_members": 12,
+            "flagged": 11,
+            "member_recall": 0.9167
+          },
+          {
+            "ring_id": "R16",
+            "kind": "late_only",
+            "size": 16,
+            "late_members": 16,
+            "flagged": 16,
+            "member_recall": 1.0
+          },
+          {
+            "ring_id": "R17",
+            "kind": "late_only",
+            "size": 20,
+            "late_members": 20,
+            "flagged": 20,
+            "member_recall": 1.0
+          }
+        ],
+        "ring_any_detected_rate": 1.0,
+        "ring_majority_detected_rate": 1.0,
+        "by_size_bucket": {
+          "small": {
+            "rings": 3,
+            "late_members": 24,
+            "flagged": 24,
+            "member_recall": 1.0,
+            "rings_any_detected": 3
+          },
+          "medium": {
+            "rings": 5,
+            "late_members": 64,
+            "flagged": 63,
+            "member_recall": 0.9844,
+            "rings_any_detected": 5
+          },
+          "large": {
+            "rings": 2,
+            "late_members": 24,
+            "flagged": 24,
+            "member_recall": 1.0,
+            "rings_any_detected": 2
+          }
+        }
+      },
+      "error_analysis": {
+        "false_positives": 112,
+        "false_negatives": 1,
+        "fp_by_role": {
+          "merchant": 12,
+          "regular": 100,
+          "ring": 0
+        },
+        "fp_high_degree_count": 12,
+        "fp_high_degree_share": 0.1071,
+        "high_degree_cut": 40,
+        "exchange_context_flagged": 40,
+        "exchange_context_n": 40,
+        "exchange_context_flag_rate": 1.0,
+        "top_false_positives": [
+          {
+            "account_id": "A03842",
+            "role": "regular",
+            "degree": 12,
+            "score": 0.6156,
+            "round_amount_share": 0.0,
+            "shared_device_count": 7.0
+          },
+          {
+            "account_id": "A02505",
+            "role": "regular",
+            "degree": 10,
+            "score": 0.6128,
+            "round_amount_share": 0.0,
+            "shared_device_count": 4.0
+          },
+          {
+            "account_id": "A03540",
+            "role": "regular",
+            "degree": 14,
+            "score": 0.6123,
+            "round_amount_share": 0.0,
+            "shared_device_count": 4.0
+          },
+          {
+            "account_id": "A03513",
+            "role": "regular",
+            "degree": 12,
+            "score": 0.612,
+            "round_amount_share": 0.0,
+            "shared_device_count": 4.0
+          },
+          {
+            "account_id": "A02594",
+            "role": "regular",
+            "degree": 17,
+            "score": 0.6115,
+            "round_amount_share": 0.0,
+            "shared_device_count": 7.0
+          },
+          {
+            "account_id": "A03041",
+            "role": "merchant",
+            "degree": 84,
+            "score": 0.6115,
+            "round_amount_share": 0.0,
+            "shared_device_count": 0.0
+          },
+          {
+            "account_id": "A03565",
+            "role": "regular",
+            "degree": 15,
+            "score": 0.6067,
+            "round_amount_share": 0.0,
+            "shared_device_count": 4.0
+          },
+          {
+            "account_id": "A03111",
+            "role": "regular",
+            "degree": 11,
+            "score": 0.6052,
+            "round_amount_share": 0.0,
+            "shared_device_count": 0.0
+          },
+          {
+            "account_id": "A03172",
+            "role": "regular",
+            "degree": 11,
+            "score": 0.6028,
+            "round_amount_share": 0.0,
+            "shared_device_count": 0.0
+          },
+          {
+            "account_id": "A02857",
+            "role": "regular",
+            "degree": 13,
+            "score": 0.5998,
+            "round_amount_share": 0.0,
+            "shared_device_count": 2.0
+          },
+          {
+            "account_id": "A02763",
+            "role": "merchant",
+            "degree": 74,
+            "score": 0.5997,
+            "round_amount_share": 0.0,
+            "shared_device_count": 0.0
+          },
+          {
+            "account_id": "A02744",
+            "role": "regular",
+            "degree": 4,
+            "score": 0.5974,
+            "round_amount_share": 0.0,
+            "shared_device_count": 0.0
+          }
+        ],
+        "missed_ring_members": [
+          {
+            "account_id": "A02673",
+            "ring_id": "R15",
+            "ring_size": 12,
+            "ring_kind": "late_only",
+            "score": 0.5553
+          }
+        ]
+      }
+    }
+  },
+  "model_selection": {
+    "criterion": "max validation PR-AUC",
+    "val_pr_auc": {
+      "logistic_regression": 0.883,
+      "label_propagation": 0.9851,
+      "gcn": 0.9492
+    },
+    "chosen": "label_propagation",
+    "val_pr_auc_chosen": 0.9851,
+    "test_pr_auc_chosen": 0.4303,
+    "test_roc_auc_chosen": 0.6363,
+    "test_pr_auc_ranking": {
+      "gcn": 0.9742,
+      "logistic_regression": 0.7964,
+      "label_propagation": 0.4303
+    },
+    "note": "label propagation's validation PR-AUC is inflated because validation accounts share the train snapshot graph with its seed labels (same rings/clusters); on the held-out post-split graph it collapses. Validation-only selection fails here: GCN ranks best on held-out PR-AUC/ROC, while logistic has the best F1 at a frozen validation threshold."
+  },
+  "caveats": [
+    "Entire graph and rings are synthetic; results demonstrate the pipeline and feature/model behaviour, not real-world fraud detection.",
+    "Rings are injected as dense communities with cycles, fan-in/fan-out and star bursts, often with round amounts and shared devices; a real ring using random sizes and unique devices would be harder.",
+    "Train features come from the pre-split graph and test features from the post-split graph; this is a temporal-snapshot protocol, not transductive inference on the same graph. Label spreading is the exception: it is seeded with early labels on the test graph (stated explicitly).",
+    "Test positives are 112 late ring members in 10 rings (4 bridging, 6 late-only); small ring buckets have few rings, so ring-level rates are coarse.",
+    "Thresholds are F1-optimal on a 620-account validation split; thresholds may transfer poorly under drift.",
+    "The 40 exchange wallets are context nodes without fraud labels; their flag rate is a diagnostic, not part of precision/recall.",
+    "Brier/ECE for label spreading use a normalized label-mass fraction that is not a calibrated probability."
+  ]
+}
